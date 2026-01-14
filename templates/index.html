@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Daftar lagu</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1 class="title">Daftar lagu</h1>
+        <div class="actions">
+            <a href="{{ url_for('add') }}"><button class="btn primary">Tambah lagu</button></a>
+        </div>
+        <br>
+        <div class="card-list">
+            {% for b in streaming_musik %}
+            <div class="card">
+                <h3>{{ b.Nama_penyanyi }}</h3>
+                <p>{{ b.Genre_musik }}</p>
+                <div class="card-actions">
+                    <a href="{{ url_for('edit', id=b.id) }}"><button class="btn">Edit</button></a>
+                    <a href="{{ url_for('delete', id=b.id) }}"><button class="btn danger">Hapus</button></a>
+                </div>
+            </div>
+            {% else %}
+            <p class="empty">Belum ada lagu</p>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>
